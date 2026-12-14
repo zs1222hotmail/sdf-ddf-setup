@@ -7,10 +7,10 @@
     </marker>
   </defs>
   <style>
-    text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #263c48; font-size: 15px; font-weight: 600 }
-    .note { fill: #50636c; font-size: 14px; font-weight: 400 }
+    text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #000; font-size: 15px; font-weight: 600 }
+    .note { fill: #686eb8; font-size: 14px; font-weight: 400 }
     .symbol { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; font-style: italic; font-weight: 400 }
-    .track { fill: #305c9b }
+    .track { fill: #595fa5 }
     .level { fill: #166d62 }
     .wire { fill: none; stroke: #425965; stroke-width: 1.5; stroke-linejoin: round; marker-end: url(#tip) }
   </style>
