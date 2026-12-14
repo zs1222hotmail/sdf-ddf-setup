@@ -63,31 +63,54 @@
  <div class="schematic-bottom"><div class="quantity-legend"><span><i class="temperature"></i>Temperature</span><span><i class="pressure"></i>Pressure</span><span><i class="displacement"></i>Displacement</span></div><span id="process-counter" class="mono">01 / 05</span></div></div>
  <div class="process-copy"><span id="stage-name" class="eyebrow">Preparation</span><h3 id="stage-title"></h3><p id="stage-body"></p><dl><dt>Connected systems</dt><dd id="stage-modules"></dd><dt>Relevant quantities</dt><dd id="stage-quantity"></dd></dl><div id="stage-video" class="media-slot video-slot"></div></div></div></div>
 </section>
-<section id="performance" class="chapter performance-section" aria-labelledby="performance-title"><header class="chapter-heading" data-reveal><div class="eyebrow">03 / PERFORMANCE</div><div><h2 id="performance-title">Four-axis motion control</h2><p>Four screw drives move the diaphragm frames to a common height. A displacement sensor at each corner provides the feedback needed to keep the frames level.</p></div></header>
+<section id="performance" class="chapter performance-section" aria-labelledby="performance-title"><header class="chapter-heading" data-reveal><div class="eyebrow">03 / PERFORMANCE</div><div><h2 id="performance-title">Four-axis motion control</h2><p>Four screw drives move the diaphragm frame. Corner sensors keep it level as it travels.</p></div></header>
  <div class="performance-content">
  <section class="evidence-panel motion-method" aria-labelledby="motion-method-heading"><h3 id="motion-method-heading">Height tracking and differential levelling</h3>
  <div id="feedback-diagram"></div>
- <div class="loop-pair"><article><h4>Height tracking</h4><p>The controller averages the four measured heights and compares that mean with the target from the viewer. The proportional gain K<sub>p</sub> converts height error into a speed demand. The derivative gain K<sub>d</sub> damps the approach using measured vertical velocity.</p><div class="control-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>u</mi><mi mathvariant="normal">m</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">F</mi><mrow><mo>(</mo><msub><mi>e</mi><mi mathvariant="normal">m</mi></msub><mo>)</mo></mrow></mrow><mo>−</mo><msub><mi>K</mi><mi mathvariant="normal">d,z</mi></msub><mover accent="true"><mi>w</mi><mo>¯</mo></mover><mo>,</mo><mspace width="1em" /><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">F</mi><mrow><mo>(</mo><mrow><msub><mi>e</mi><mi mathvariant="normal">m</mi></msub><mo>−</mo><msub><mi>δ</mi><mi>i</mi></msub></mrow><mo>)</mo></mrow></mrow><mo>−</mo><msub><mi>K</mi><mi mathvariant="normal">d,z</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div></article>
- <article><h4>Differential levelling</h4><p>Each corner is compared with the mean height and mean velocity. A corner that runs ahead receives a slower command. A corner that lags receives a faster one. This correction reduces tilt while the frame moves.</p><div class="control-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>ℓ</mi><mi>i</mi></msub><mo>=</mo><mo>−</mo><mi>λ</mi><mrow><mo>(</mo><mrow><msub><mi>K</mi><mi mathvariant="normal">p,L</mi></msub><msub><mi>δ</mi><mi>i</mi></msub><mo>+</mo><msub><mi>K</mi><mi mathvariant="normal">d,L</mi></msub><mrow><mo>(</mo><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>w</mi><mo>¯</mo></mover></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow></math></div></article></div>
- <p class="evidence-copy">In the simulated controller, each drive receives the average of the common and corner-specific tracking demands, plus its levelling correction. The controller limits the resulting speed and converts it to motor steps.</p>
- <div class="control-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow xmlns="http://www.w3.org/1998/Math/MathML"><mtext>Tracking: </mtext><msubsup><mi>v</mi><mi>i</mi><mo>*</mo></msubsup><mo>=</mo><mfrac><mrow><msub><mi>u</mi><mi mathvariant="normal">m</mi></msub><mo>+</mo><msub><mi>u</mi><mi>i</mi></msub></mrow><mn>2</mn></mfrac><mo>+</mo><msub><mi>ℓ</mi><mi>i</mi></msub><mo>,</mo><mspace width="1em" /><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><msub><mi>Q</mi><mi mathvariant="normal">sat</mi></msub><mrow><mo>(</mo><msubsup><mi>v</mi><mi>i</mi><mo>*</mo></msubsup><mo>)</mo></mrow></mrow></math></div><div class="control-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mi>z</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><msub><mi>z</mi><mn>2</mn></msub><mo>+</mo><msub><mi>z</mi><mn>3</mn></msub><mo>+</mo><msub><mi>z</mi><mn>4</mn></msub></mrow><mn>4</mn></mfrac><mo>,</mo><mspace width=".6em" /><msub><mi>e</mi><mi mathvariant="normal">m</mi></msub><mo>=</mo><msub><mi>z</mi><mi mathvariant="normal">c</mi></msub><mo>−</mo><mover accent="true"><mi>z</mi><mo>¯</mo></mover><mo>,</mo><mspace width=".6em" /><msub><mi>δ</mi><mi>i</mi></msub><mo>=</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>z</mi><mo>¯</mo></mover></mrow></math></div>
- <p class="evidence-copy">Here z is height and w is vertical velocity. An overbar denotes the four-corner mean. The reference height is z<sub>c</sub>. The proportional map F(e) clips K<sub>p,z</sub>e to the speed limit, and λ scales the levelling correction with corner spread and distance to the target. Q<sub>sat</sub> limits and quantises the combined velocity.</p>
- <div class="table-scroll"><table><caption>Proportional and derivative gains used in the motion simulation</caption><thead><tr><th>Mode</th><th>Height K<sub>p</sub> (s⁻¹)</th><th>Height K<sub>d</sub></th><th>Levelling K<sub>p</sub> (s⁻¹)</th><th>Levelling K<sub>d</sub></th></tr></thead>
- <tbody><tr><th scope="row">Target tracking</th><td>7.0</td><td>0.6</td><td>7.0</td><td>0.6</td></tr><tr><th scope="row">Level recovery</th><td>6.0</td><td>0.6</td><td>12.0</td><td>1.5</td></tr></tbody></table></div>
- <p class="evidence-copy">During recovery, the reference height stays at the mean measured on entry. Stronger differential gains bring the corners together. Once the difference between the highest and lowest corners stays below 0.35 mm for 0.20 s, the reference ramps towards the requested height. During tracking, a spread above 0.80 mm triggers recovery again.</p>
+ <div class="loop-pair">
+  <article>
+   <h4>Height tracking</h4>
+   <p>Tracking averages the mean and corner commands. Both slow near the target.</p>
+   <div class="control-equation">
+    <math><mi>u</mi><mo>(</mo><mi>z</mi><mo>,</mo><mi>w</mi><mo>)</mo><mo>=</mo><mi>F</mi><mo>(</mo><msub><mi>z</mi><mi>c</mi></msub><mo>−</mo><mi>z</mi><mo>)</mo><mo>−</mo><msub><mi>K</mi><mi>d,z</mi></msub><mi>w</mi></math>
+    <math><msub><mi>t</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>[</mo><mi>u</mi><mo>(</mo><mover><mi>z</mi><mo>¯</mo></mover><mo>,</mo><mover><mi>w</mi><mo>¯</mo></mover><mo>)</mo><mo>+</mo><mi>u</mi><mo>(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>,</mo><msub><mi>w</mi><mi>i</mi></msub><mo>)</mo><mo>]</mo></math>
+   </div>
+  </article>
+  <article>
+   <h4>Differential levelling</h4>
+   <p>Each corner corrects its offset from the mean. Spread and target distance set λ.</p>
+   <div class="control-equation">
+    <math><msub><mi>ℓ</mi><mi>i</mi></msub><mo>=</mo><mo>−</mo><mi>λ</mi><mo>[</mo><msub><mi>K</mi><mi>p,L</mi></msub><mo>(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><mover><mi>z</mi><mo>¯</mo></mover><mo>)</mo><mo>+</mo><msub><mi>K</mi><mi>d,L</mi></msub><mo>(</mo><msub><mi>w</mi><mi>i</mi></msub><mo>−</mo><mover><mi>w</mi><mo>¯</mo></mover><mo>)</mo><mo>]</mo></math>
+    <math><msubsup><mi>v</mi><mi>i</mi><mo>*</mo></msubsup><mo>=</mo><msub><mi>t</mi><mi>i</mi></msub><mo>+</mo><msub><mi>ℓ</mi><mi>i</mi></msub></math>
+   </div>
+  </article>
+ </div>
+ <p class="evidence-copy control-key"><i>z</i> is height (mm), <i>w</i> is estimated velocity (mm/s) and bars denote four-corner means. Height error <span><i>e</i> = <i>z</i><sub>c</sub> − <i>z</i>.</span></p>
+ <table class="motion-gains" aria-label="Simulated height response and levelling gains">
+  <colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+  <thead>
+   <tr><th scope="col" rowspan="2">Mode</th><th scope="colgroup" colspan="2">Height</th><th scope="colgroup" colspan="2">Levelling</th></tr>
+   <tr><th scope="col">F(e) <span>(mm/s)</span></th><th scope="col">K<sub>d,z</sub></th><th scope="col">K<sub>p,L</sub> <span>(s⁻¹)</span></th><th scope="col">K<sub>d,L</sub></th></tr>
+  </thead>
+  <tbody>
+   <tr><th scope="row">Tracking</th><td><span>20 sgn(<i>e</i>)</span> <span>(1 − exp(−|<i>e</i>|/3))</span></td><td>0.6</td><td>7.0</td><td>0.6</td></tr>
+   <tr><th scope="row">Recovery</th><td>6.0<i>e</i></td><td>0.6</td><td>12.0</td><td>1.5</td></tr>
+  </tbody>
+ </table>
+ <p class="evidence-copy">Recovery holds the mean height at entry. Tracking starts when the corner spread stays below 0.35 mm for 0.20 s. A spread above 0.80 mm restarts recovery.</p>
  </section>
  <section class="evidence-panel" aria-labelledby="mujoco-heading">
   <div class="section-bar"><h3 id="mujoco-heading">Control algorithm simulation and parameter optimisation</h3><span class="status-pill">MOTION SIMULATION</span></div>
-  <p class="evidence-copy tuning-result">For a 200 mm move starting with a 100 mm difference between corners, tuning reduced the final absolute mean-height error from 186.24 to 0.48 mm and the final corner spread from 0.185 to 0.035 mm. The tuned controller settled in 13.77 s.</p>
+  <p class="evidence-copy tuning-result">For a 200 mm move with 100 mm initial spread, tuning cut the final mean height error from 186.24 to 0.48 mm and the spread from 0.185 to 0.035 mm. Settling took 13.77 s.</p>
   <div class="simulation-layout"><div class="simulation-media">
    <div id="mujoco-figure"></div>
    <figure class="content-figure"><div id="levelling-player"></div><figcaption id="levelling-caption"></figcaption></figure>
   </div><div class="evidence-copy">
-   <p>The MuJoCo study tunes the balance between levelling and travel speed. Recovery prioritises corner alignment. As the frame approaches its target, the controller reduces the speed demand to limit overshoot. Twenty simulations tested a 200 mm upward move from initial corner spreads of 86.2–214.2 mm, with 100 ms sensor delay and 10 ms actuator delay.</p>
+   <p>In 20 MuJoCo runs, the frame rose 200 mm from initial spreads of 86.2–214.2 mm. Sensor and actuator delays were 100 ms and 10 ms.</p>
    <dl class="result-list"><dt>Runs converged by 40 s</dt><dd>20 / 20</dd><dt>Mean settling time</dt><dd>24.07 s</dd><dt>Largest final corner spread</dt><dd>0.086 mm</dd><dt>Largest absolute final mean error</dt><dd>0.477 mm</dd></dl>
-   <p>A run met the settling criterion when corner spread was at most 0.30 mm and absolute mean-height error was at most 1.00 mm.</p>
+   <p>Settling required a spread ≤ 0.30 mm and an absolute mean height error ≤ 1.00 mm.</p>
   </div></div>
-  <details class="evidence-details"><summary>View all 20 simulation cases</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Results for twenty simulated moves"><table><thead><tr><th scope="col">Case</th><th scope="col">Initial spread (mm)</th><th scope="col">Final spread (mm)</th><th scope="col">Final mean error (mm)</th><th scope="col">Settling (s)</th><th scope="col">Mode switches</th><th scope="col">Converged</th></tr></thead><tbody id="mujoco-cases"></tbody></table></div></details>
+  <details class="evidence-details"><summary>View all 20 simulation cases</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Results for twenty simulated moves"><table><thead><tr><th scope="col">Case</th><th scope="col">Initial spread <span>(mm)</span></th><th scope="col">Final spread <span>(mm)</span></th><th scope="col">Final mean error <span>(mm)</span></th><th scope="col">Settling <span>(s)</span></th><th scope="col">Mode switches</th><th scope="col">Converged</th></tr></thead><tbody id="mujoco-cases"></tbody></table></div></details>
  </section>
  <section class="evidence-panel" aria-labelledby="fe-heading">
   <div class="section-bar"><h3 id="fe-heading">Silicone diaphragm forming in Abaqus</h3><span class="status-pill">FINITE-ELEMENT SIMULATION</span></div>
@@ -104,9 +127,10 @@
    <p id="specimen-name" aria-live="polite"></p>
    <div class="case-lead">
     <div class="segmented specimen-picker" role="group" aria-label="Select a specimen"></div>
-    <figure class="content-figure" id="specimen-texture"></figure>
-    <div class="segmented" id="field-picker" role="group" aria-label="Select a measurement"></div>
-    <figure class="content-figure" id="specimen-map"></figure>
+    <div class="specimen-views">
+     <figure class="content-figure"><select aria-label="Left measurement" data-default="thickness"></select><figcaption></figcaption></figure>
+     <figure class="content-figure"><select aria-label="Right measurement" data-default="strain"></select><figcaption></figcaption></figure>
+    </div>
    </div>
    <dl>
     <dt>Wrinkle traces</dt><dd id="wrinkle-values"></dd>

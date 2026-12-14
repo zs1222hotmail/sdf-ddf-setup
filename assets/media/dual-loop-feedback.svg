@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="228" viewBox="0 0 1080 228">
+  <title>Four-axis feedback control</title>
+  <desc>Reference height sets the tracking command. Measured heights and estimated velocities feed both branches. The sum is limited and quantised before driving the four screws.</desc>
+  <defs>
+    <marker id="tip" orient="auto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6">
+      <path d="M0 0 10 5 0 10Z" fill="#425965"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #263c48; font-size: 18px; font-weight: 600 }
+    .note { fill: #50636c; font-size: 16px; font-weight: 400 }
+    .symbol { font-family: Georgia, 'Times New Roman', serif; font-size: 21px; font-style: italic; font-weight: 400 }
+    .track { fill: #305c9b }
+    .level { fill: #166d62 }
+    .wire { fill: none; stroke: #425965; stroke-width: 1.8; stroke-linejoin: round; marker-end: url(#tip) }
+  </style>
+  <rect x="237" y="12" width="243" height="74" rx="4" fill="#eff4fc" stroke="#83a3d5"/>
+  <rect x="237" y="118" width="243" height="74" rx="4" fill="#edf7f4" stroke="#7bb4aa"/>
+  <rect x="662" y="65" width="185" height="74" rx="4" fill="#f6f8f8" stroke="#94a6ab"/>
+  <rect x="900" y="65" width="176" height="74" rx="4" fill="#f6f8f8" stroke="#94a6ab"/>
+  <circle cx="562" cy="102" r="19" fill="#fff" stroke="#425965" stroke-width="1.8"/>
+  <path d="M553 102h18m-9 -9v18" stroke="#425965" stroke-width="2"/>
+  <path class="wire" d="M167 36H234"/>
+  <path class="wire" d="M171 155H234"/>
+  <path class="wire" d="M203 155V65H234"/>
+  <circle cx="203" cy="155" r="3.5" fill="#425965"/>
+  <path class="wire" d="M480 49H562V81"/>
+  <path class="wire" d="M480 155H562V123"/>
+  <path class="wire" d="M581 102H659"/>
+  <path class="wire" d="M847 102H897"/>
+  <path class="wire" d="M988 139V214H86V185"/>
+  <text x="86" y="42">Reference height</text>
+  <text x="86" y="149">Corner feedback</text>
+  <text x="86" y="174" class="note">Height &amp; velocity</text>
+  <text x="199" y="26" class="symbol">z<tspan dy="5" font-size="14">c</tspan></text>
+  <text x="358" y="44" class="track">Height tracking</text>
+  <text x="358" y="68" class="note">Mean and corner errors</text>
+  <text x="358" y="150" class="level">Differential levelling</text>
+  <text x="358" y="174" class="note">Deviation from the mean</text>
+  <text x="519" y="39" class="symbol track">t<tspan dy="5" font-size="14">i</tspan></text>
+  <text x="519" y="145" class="symbol level">ℓ<tspan dy="5" font-size="14">i</tspan></text>
+  <text x="621" y="91" class="symbol">v<tspan dy="5" font-size="14">i</tspan><tspan dy="-10" font-size="14">*</tspan></text>
+  <text x="755" y="97">Speed limit</text>
+  <text x="755" y="121" class="note">Step quantisation</text>
+  <text x="988" y="97">Four screw drives</text>
+  <text x="988" y="121" class="note">Frame motion</text>
+</svg>
